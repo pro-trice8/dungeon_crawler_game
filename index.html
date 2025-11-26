@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Procedural Dungeon Crawler</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Roboto:wght@300;400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="game-container">
+        <h1>Procedural Dungeon Crawler</h1>
+        <div class="game-area">
+            <canvas id="gameCanvas"></canvas>
+            <div class="ui-panel">
+                <div class="stats">
+                    <div class="stat-card">
+                        <h3>Health</h3>
+                        <div class="health-bar">
+                            <div id="healthBar" class="health-fill"></div>
+                        </div>
+                        <span id="healthText">100/100</span>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Score</h3>
+                        <span id="scoreText">0</span>
+                    </div>
+                    <div class="stat-card">
+                        <h3>High Score</h3>
+                        <span id="highScoreText">0</span>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Level</h3>
+                        <span id="levelText">1</span>
+                    </div>
+                </div>
+                <div id="messageArea"></div>
+            </div>
+        </div>
+        <button id="tutorialBtn" class="instructions-btn">How to Play</button>
+
+        <!-- Floating Controls Panel -->
+        <div class="floating-controls">
+            <button id="newDungeonBtn">Generate New Dungeon</button>
+            <button id="settingsBtn">Settings</button>
+            <!-- Hints Section -->
+            <div class="hints-section">
+                <h3>Hints</h3>
+                <button id="getHintBtn">Get Hint</button>
+                <p>Hints left: <span id="hintsLeft">3</span></p>
+                <p id="hintMessage"></p>
+            </div>
+        </div>
+
+        <!-- Tutorial Modal -->
+        <div id="tutorialModal" class="modal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h2>How to Play</h2>
+<p>Use <strong>arrow keys</strong> or <strong>WASD</strong> to move the player (blue triangle). <strong>Click</strong> on the canvas to move to grid cells.</p>
+<p>Collect all <strong>yellow treasures</strong> to win! Avoid or fight <strong>red enemies (G= Goblin, O= Orc, S= Skeleton, D= Dragon)</strong>.</p>
+<p>Collect <strong>power-ups</strong>: red circles for health, blue circles for damage boost.</p>
+<p>Combat is automatic on collision. Watch your <strong>health</strong> – defeat enemies for points!</p>
+<p><strong>Settings:</strong> Adjust difficulty (Easy/Medium/Hard) for more enemies/treasures.</p>
+            </div>
+        </div>
+
+        <!-- Victory Modal -->
+        <div id="victoryModal" class="modal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h2>Victory!</h2>
+                <p>You collected all treasures! Final Score: <span id="victoryScore"></span></p>
+                <button id="restartVictoryBtn">Play Again</button>
+            </div>
+        </div>
+
+        <!-- Defeat Modal -->
+        <div id="defeatModal" class="modal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h2>Game Over</h2>
+                <p>You have been defeated! Final Score: <span id="defeatScore"></span></p>
+                <button id="restartDefeatBtn">Play Again</button>
+            </div>
+        </div>
+
+        <!-- Settings Modal -->
+        <div id="settingsModal" class="modal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h2>Settings</h2>
+                <p>Difficulty:</p>
+                <select id="difficultySelect">
+                    <option value="1">Easy (5 enemies, 8 treasures)</option>
+                    <option value="2">Medium (10 enemies, 10 treasures)</option>
+                    <option value="3">Hard (15 enemies, 12 treasures)</option>
+                </select>
+                <br><br>
+                <label><input type="checkbox" id="soundToggle" checked> Enable Sounds</label>
+                <br><br>
+                <button id="saveSettingsBtn">Save</button>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
